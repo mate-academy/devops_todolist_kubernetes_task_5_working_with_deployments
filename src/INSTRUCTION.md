@@ -22,4 +22,4 @@ RollingUpdate with maxSurge: 1 and maxUnavailable: 0 allows gradual updates whil
 ```
 kubectl port-forward deployment/kube2py 8000:8000 -n mateapp
 ```
-Open http://localhost:8080.
+Open http://localhost:8000.
