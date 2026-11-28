@@ -9,7 +9,7 @@ HPA requires a working Metrics Server.
 
 # Resources
 Requests: 100m CPU and 128Mi memory.
-Limits: 150m CPU and 256Mi memory.
+Limits: 500m CPU and 256Mi memory.
 These are initial values for a lightweight Django application with limited resource consumption.
 
 # HPA
@@ -20,6 +20,6 @@ RollingUpdate with maxSurge: 1 and maxUnavailable: 0 allows gradual updates whil
 
 # Access
 ```
-kubectl port-forward deployment/kube2py 8080:8080 -n mateapp
+kubectl port-forward deployment/kube2py 8000:8000 -n mateapp
 ```
 Open http://localhost:8080.
