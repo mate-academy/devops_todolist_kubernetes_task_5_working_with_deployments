@@ -13,7 +13,17 @@
 kind create cluster --config cluster.yml
 ```
 
-2. Apply manifests in order:
+2. Install metrics-server (required for HPA to collect CPU and memory metrics):
+```bash
+kubectl apply -f .infrastructure/metricsServer.yml
+```
+
+Wait until metrics-server is ready:
+```bash
+kubectl wait --for=condition=ready pod -l k8s-app=metrics-server -n kube-system --timeout=90s
+```
+
+3. Apply manifests in order:
 ```bash
 kubectl apply -f .infrastructure/namespace.yml
 kubectl apply -f .infrastructure/busybox.yml
