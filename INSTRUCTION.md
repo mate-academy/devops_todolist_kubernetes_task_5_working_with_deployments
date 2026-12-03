@@ -23,6 +23,11 @@ Wait until metrics-server is ready:
 kubectl wait --for=condition=ready pod -l k8s-app=metrics-server -n kube-system --timeout=90s
 ```
 
+Verify that resource metrics are available before applying HPA:
+```bash
+kubectl top nodes
+```
+
 3. Apply manifests in order:
 ```bash
 kubectl apply -f .infrastructure/namespace.yml
