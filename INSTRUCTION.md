@@ -14,7 +14,7 @@ kubectl apply -f .infrastructure/nodeport.yml
 Verify the deployment:
 
 ```bash
-kubectl get deployment,pods,hpa,service -n todoapp
+kubectl get deployment,pods,hpa,service -n mateapp
 ```
 
 ## Configuration
@@ -28,7 +28,7 @@ kubectl get deployment,pods,hpa,service -n todoapp
 The app is exposed through a NodePort service on port `30080`:
 
 ```bash
-minikube service todoapp -n todoapp
+minikube service todoapp -n mateapp
 ```
 
 For a cluster with an external node IP, open `http://<node-ip>:30080`. For Minikube, run `minikube ip` and open `http://<minikube-ip>:30080`.
